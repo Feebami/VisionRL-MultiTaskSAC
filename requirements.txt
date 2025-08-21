@@ -1,0 +1,15 @@
+# Core ML/RL frameworks
+torch>=2.0.0
+torchvision>=0.15.0
+torchrl>=0.2.0
+tensordict>=0.2.0
+tensorboard>=2.20.0
+
+# Environment and simulation
+gymnasium>=0.29.0
+mani-skill==3.0.0b21
+
+# Configuration and utilities
+omegaconf>=2.3.0
+numpy>=1.24.0
+tqdm>=4.65.0
