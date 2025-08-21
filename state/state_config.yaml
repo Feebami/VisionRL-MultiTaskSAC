@@ -1,0 +1,32 @@
+# Number of vectorized environments
+num_envs: 160
+# Maximum stored experiences in the replay buffer
+buffer_size: 100_000
+# ManiSkill environment id
+env_id: 'PickCube-v1'
+# Total steps across all environments
+global_steps: 1_000_000
+# Bellman equation gamma parameter
+gamma: 0.9
+# Target Q-network soft update scale
+tau: 0.01
+# Learning rate for critic
+q_lr: 3e-4
+# Learning rate for actor
+a_lr: 3e-4
+# Learning rate for alpha
+alpha_lr: 0.001
+# Critic-actor update batch sample size
+batch_size: 256
+# Number of initial random steps to take to prime replay buffer
+initial_random_steps: 8000
+# Update-to-data ratio (160 env per step * 0.5 = 80 grad steps per env step)
+utd: 0.5
+# Control mode
+control_mode: 'pd_ee_delta_pose'
+# Whether to use AdamW
+adamW: False
+# Scaler for target entropy (|A| * scale)
+entropy_scale: 1
+# Linear layer sizes of MLP for actor and critic
+mlp_layers: [512, 256]

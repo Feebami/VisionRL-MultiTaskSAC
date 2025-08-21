@@ -1,0 +1,52 @@
+# Number of vectorized environments
+num_envs: 64
+# ManiSkill environment id
+env_id: 'PickCube-v1'
+# Control mode
+control_mode: 'pd_ee_delta_pose'
+# RGBD observation resolution
+resolution: 80
+# Maximum stored experiences in the replay buffer
+buffer_size: 100_000
+# Buffer storage device
+buffer_device: 'cuda'
+# Priority buffer alpha
+buffer_alpha: 0.6
+# Number of initial random steps to take to prime replay buffer
+initial_random_steps: 4000
+# Total steps across all environments
+global_steps: 1_000_000
+# Bellman equation gamma parameter
+gamma: 0.8
+# Target Q-network soft update scale
+tau: 0.01
+# Learning rate for critic
+q_lr: 3e-4
+# Learning rate for actor
+a_lr: 3e-4
+# Learning rate for alpha
+alpha_lr: 0.001
+# Whether to use AdamW
+adamW: True
+# Critic-actor update batch sample size
+batch_size: 512
+# Update-to-data ratio (160 env per step * 0.5 = 80 grad steps per env step)
+utd: 0.25
+# Scaler for target entropy (|A| * scale)
+entropy_scale: 1
+
+########## Architecture ##########
+# Linear layer sizes of MLP for actor and critic
+mlp_layers: [256, 256, 256]
+# Channel multiplier for rgbd observation encoding CNN
+channel_multiplier: 4
+# CNN kernel size
+kernel_size: 3
+# Max channel size of CNN
+max_channels: 64
+# Final encoding dimension of RGBD observation encoder
+encoding_dim: 256
+# Type of convolutional blocks to use ('single', 'double', 'residual')
+conv_blocks: 'single'
+# Whether to pool final CNN features in encoder
+encoder_pooling: True

@@ -1,0 +1,71 @@
+# Number of vectorized environments
+num_envs: 64
+# ManiSkill environment id
+task_list:
+- 'PushCube-v1'
+- 'PullCube-v1'
+- 'PickCube-v1'
+# Control mode
+control_mode: 'pd_ee_delta_pose'
+# Reward mode
+reward_mode: 'normalized_dense'
+# RGBD observation resolution
+resolution: 64
+# Eye location
+eye: 
+- 0.3
+- 0.1
+- 0.6
+# Maximum stored experiences in the replay buffer
+buffer_size: 204800
+# Buffer storage device
+buffer_device: 'cuda'
+# Priority buffer alpha
+buffer_alpha: 0.5
+# Number of initial random steps to take to prime replay buffer
+initial_random_steps: 9600
+# Total steps across all environments
+episodes: 625
+# Bellman equation gamma parameter
+gamma: 0.8
+# Target Q-network soft update scale
+tau: 0.01
+# Learning rate for critic and alpha tuning
+q_lr: 3e-4
+# Learning rate for actor
+a_lr: 3e-4
+# Learning rate for alpha
+alpha_lr: 0.001
+# Whether to use AdamW
+adamW: True
+# Critic-actor update batch sample size
+batch_size: 128
+# Update-to-data ratio
+utd: 1.0
+# Temperature of task probability softmax calculation
+interest_temp: 0.0
+# Scaler for target entropy (|A| * scale)
+entropy_scale: 1
+
+########## Architecture ##########
+# Task embedding dimension
+task_emb_dim: 24
+# Linear layer sizes of MLP for actor and critic
+mlp_layers: 
+- 1024
+- 1024
+- 1024
+# MLP Residual Blocks
+mlp_blocks: 2
+# Channel multiplier for rgbd observation encoding CNN
+channel_multiplier: 4
+# CNN kernel size
+kernel_size: 3
+# Max channel size of CNN
+max_channels: 128
+# Final encoding dimension of RGBD observation encoder
+encoding_dim: 256
+# Type of convolutional blocks to use ('single', 'double', 'residual')
+conv_blocks: 'single'
+# Whether to pool final CNN features in encoder
+encoder_pooling: True
