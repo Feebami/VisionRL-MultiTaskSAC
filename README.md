@@ -33,7 +33,7 @@ The system employs two types of state representations:
 
 #### Multi-Task SAC System
 
-![Multi-Task SAC Architecture](./assets//sac.png)]
+![Multi-Task SAC Architecture](./assets//sac.png)
 
 *Multi-Task SAC Architecture*
 
@@ -43,7 +43,6 @@ The architecture consists of:
 - **Multi-Layer Perceptron (MLP)**: Combines visual features, proprioceptive state information, and task-specific embeddings
 - **Shared Actor Network**: Generates actions for all tasks using task-conditioned policies
 - **Critic Networks**: Shared Q-function approximators conditioned on task embeddings
-- **Priority Experience Replay**: Enhanced learning efficiency through prioritized sampling from a shared replay buffer
 
 ## Results
 
@@ -59,7 +58,9 @@ Initial experiments focused on single-task learning to establish baseline perfor
 
 The agent successfully learned to perform poth push and pick operations:
 
-![2-task Push](./assets/2task_push.gif)![2-task Pick](./assets//2task_pick.gif)
+| Pick Task | Push Task |
+|:---------:|:---------:|
+| ![2-task Pick](./assets/2task_pick.gif) | ![2-task Push](./assets/2task_push.gif) |
 
 #### Success Rates
 
@@ -69,17 +70,9 @@ The agent successfully learned to perform poth push and pick operations:
 
 The most challenging scenario involved learning three distinct manipulation primitives:
 
-#### Push Task
-
-![3-task Push](./assets/3task_push.gif)
-
-#### Pull Task 
-
-![3-task Pull](./assets/3task_pull.gif)
-
-#### Pick Task
-
-![3-task Pick](./assets/3task_pick.gif)
+| Pick Task | Push Task | Pull Task |
+|:---------:|:---------:|:---------:|
+| ![3-task Pick](./assets/3task_pick.gif) | ![3-task Push](./assets/3task_push.gif) | ![3-task Pull](./assets/3task_pull.gif) |
 
 #### Success Rates
 
@@ -137,19 +130,7 @@ python -m multi_task.mt_main
 
 ### Evaluation
 
-Metrics are logged using **TensorBoard**. To visualize training progress and evaluation results, run:
-
-```bash
-tensorboard --logdir runs
-```
-
-for single-task evaluations or
-
-```bash
-tensorboard --logdir mt_runs
-```
-
-for multi-task evaluations.
+Metrics are logged using **TensorBoard**. To visualize training progress and evaluation results, run `tensorboard --logdir runs` for single-task evaluations or `tensorboard --logdir mt_runs` for multi-task evaluations.
 
 ## Configuration
 
@@ -191,7 +172,7 @@ VisionRL-MultiTaskSAC/
 └── LICENSE                 # Project license
 ```
 
-*Note: [mt_trainer.py](./multi_task/mt_trainer.py) needs code changes in [mt_main.py](./multi_task/mt_main.py) lines 24, 25, and 254 to be implemented instead of the base [sac_trainer.py](./common/sac_trainer.py). 
+*Note: [mt_trainer.py](./multi_task/mt_trainer.py) needs code changes in [mt_main.py](./multi_task/mt_main.py) lines 24, 25, and 254 to be implemented instead of the base [sac_trainer.py](./common/sac_trainer.py). This is for future work to decouple alpha tuning and critic networks.
 
 ## Technical Details
 
@@ -252,3 +233,5 @@ If you find this project useful, please cite it as follows:
     author={Chandon Hamel},
     year={2025},
     url={https://github.com/Feebami/VisionRL-MultiTaskSAC}
+}
+```
