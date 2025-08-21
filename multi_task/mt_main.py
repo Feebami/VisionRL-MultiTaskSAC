@@ -31,7 +31,7 @@ device = 'cuda' if torch.cuda.is_available() else 'cpu'
 if __name__ == '__main__':
     # Parse command-line arguments
     parser = ArgumentParser()
-    parser.add_argument('--config', type=str, default='multi-task/mt_config.yaml')
+    parser.add_argument('--config', type=str, default='multi_task/mt_config.yaml')
     args = parser.parse_args()
 
     # Load configuration from YAML file
